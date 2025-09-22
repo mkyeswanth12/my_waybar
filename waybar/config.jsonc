@@ -1,38 +1,44 @@
 {
   "layer": "top",
   "position": "top",
-  "height": 23, // Uncomment to set a fixed height
+  "spacing": 0,
+  "margin-top": 7,
+  "exclusive": true,
+  "height": 30, // Uncomment to set a fixed height
+  "margin-left": 3,
+  "margin-right": 3,
   // Note: The layout may break if height is greater than 24
   "mode": "dock",
   "output": ["DP-1", "HDMI-A-1"],
   "reload_style_on_change": true,
   "gtk-layer-shell": true,
 
-
   // === Positions ===
 
   "modules-left": [
     "hyprland/workspaces",  // workspaces
-    "custom/paddw",
-    "hyprland/window"       // window title
+    "custom/wifi",
+    "bluetooth",
+    "custom/update",
+    "custom/notification",   
+    "tray",
+    "hyprland/window",       // window title
+    "custom/paddw"
   ],
 
  "modules-center": [
     "custom/paddc",
-    "custom/wifi",
-    "bluetooth",
-    "tray",
     "custom/cpu",
     "memory",
     "custom/gpu",
     "idle_inhibitor",
+    "custom/network-speed",
     "custom/disk-free",
-    "custom/disk",
-    "custom/network-speed"
+    "custom/disk"
   ],
 
   "modules-right": [
-    "custom/media",         // media info
+    "mpris",          // media info
     "custom/xyrisdate",
     "custom/dayofyear",    // dayofyear
     "custom/pulseaudio",           // output device
@@ -40,6 +46,57 @@
   ],
 
   // === Modules ===
+
+  "mpris": {
+  "format": "{player_icon} {dynamic}",
+  "format-paused": "{status_icon} <i>{dynamic}</i>",
+  "player": "playerctld",
+  "interval": 1,
+  "tooltip": false,
+  "dynamic-len": 36,
+  "title-len": 25,
+  "artist-len": 20,
+  "album-len": 20,
+  "dynamic-order": ["title", "artist", "album", "position"],
+  "dynamic-importance-order": ["title", "artist", "album", "position"],
+  "dynamic-separator": " - ",
+  "truncate-hours": false,
+"status-icons": {
+  "playing": "<span color='#1db954'>🎵</span>",
+  "paused": "<span color='#f1c40f'>▶</span>",
+  "stopped": "<span color='#e74c3c'>⏹</span>"
+},
+"player-icons": {
+  "default": "<span color='#89b4fa'>🎵 </span>",
+  "spotify": "<span color='#1db954'> </span>",
+  "vlc": "<span color='#e67e22'>󰕼 </span>",
+  "mpv": "<span color='#3498db'> </span>"
+},
+    "on-click-right": "/home/xyris-brain/.config/mpris/mpris.sh",
+    "on-click": "playerctl play-pause"
+  },
+
+
+  "custom/notification": {
+  "tooltip": false,
+  "format": "{} {icon}",
+  "format-icons": {
+    "notification": " <span foreground='red'><sup></sup></span>",
+    "none": " ",
+    "dnd-notification": " <span foreground='red'><sup></sup></span>",
+    "dnd-none": " ",
+    "inhibited-notification": " <span foreground='red'><sup></sup></span>",
+    "inhibited-none": " ",
+    "dnd-inhibited-notification": " <span foreground='red'><sup></sup></span>",
+    "dnd-inhibited-none": " "
+  },
+  "return-type": "json",
+  "exec-if": "which swaync-client",
+  "exec": "swaync-client -swb",
+  "on-click": "swaync-client -t -sw",
+  "on-click-right": "swaync-client -d -sw",
+  "escape": true
+  },
 
   "custom/disk": {
   "exec": "~/.config/waybar/scripts/disk-io.sh",
@@ -54,7 +111,8 @@
     "exec": "~/.config/waybar/scripts/gpu_usage.sh",
     "return-type": "json",
     "interval": 2,
-    "min-length": 5,
+    "on-click": "kitty -e radeontop -c",
+    "min-length": 6,
     "max-length": 7
   },
 
@@ -64,6 +122,7 @@
   
   "tooltip": true,
   "interval": 1,
+  "on-click": "kitty -e gotop",
   "min-length": 12,
   "max-length": 16
   },
@@ -206,18 +265,19 @@
     "max-length": 8
   },
 
- "memory": {
-    "states": {
-        "warning": 75,
-        "critical": 90
-    },
-    "format": " {used: 0.2f}G/{total:0.1f}G ",
-    "format-critical": " {used:0.2f}G/{total:0.1f}G ({percentage}%)",
-    "tooltip": true,
-    "tooltip-format": "Memory Used: {used:0.2f} GB / {total:0.1f} GB ({percentage}%)",
-    "interval": 5,
-    "min-length": 12,
-    "max-length": 23
+  "memory": {
+      "states": {
+          "warning": 75,
+          "critical": 90
+      },
+      "format": "  {used:0.2f}G/{total:0.1f}G",
+      "format-critical": " {used:0.2f}G/{total:0.1f}G ({percentage}%)",
+      "tooltip": true,
+      "tooltip-format": "Memory Used: {used:0.2f} GB / {total:0.1f} GB ({percentage}%)",
+      "interval": 5,
+      "on-click": "kitty -e gotop",  
+      "min-length": 12,
+      "max-length": 23
   },
 
   
@@ -226,17 +286,17 @@
     "return-type": "json",
     "tooltip": true,
     "interval": 5,
+    "on-click": "kitty -e gotop",
     "min-length": 12,
     "max-length": 16
   },
 
   "idle_inhibitor": {
     "format": " ",
-    "tooltip": true,
-    "tooltip-format-activated": "Presentation Mode",
-    "tooltip-format-deactivated": "Idle Mode",
+    "tooltip": false,
     "start-activated": false,
     "timeout": 5,
+    "on-click-right": "waypaper",
     "on-click": "~/.config/hypr/toggle-rofi.sh"
   },
 
@@ -276,35 +336,28 @@
     "return-type": "json",
     "format": "{}",
     "tooltip": true,
-    "on-click": "~/.config/waybar/scripts/wifi-menu.sh",
-    "on-click-right": "kitty --title '󰤨  Network Manager TUI' bash -c nmtui",
+    "on-click": "kitty --title '󰤨  Network Manager TUI' bash -c nmtui",
     "interval": 1,
     "min-length": 4,
     "max-length": 4
   },
 
+
+
   "bluetooth": {
     "format": "󰂰",
     "format-disabled": "󰂲",
     "format-connected": "󰂱",
-    "format-connected-battery": "󰂱",
-
-    "tooltip-format": 
-      "{num_connections} connected",
-    "tooltip-format-disabled": 
-      "Bluetooth Disabled",
-    "tooltip-format-connected": 
-      "{num_connections} connected\n{device_enumerate}",
-    "tooltip-format-enumerate-connected": 
-      "{device_alias}",
-    "tooltip-format-enumerate-connected-battery": 
-      "{device_alias}: {device_battery_percentage}%",
-
-    "on-click": "~/.config/waybar/scripts/bluetooth-menu.sh",
-    "on-click-right": "kitty --title '󰂯  Bluetooth TUI' bash -c bluetui",
+    "format-connected-battery": "󰂱 {device_battery_percentage}%",
+    "tooltip-format": "{num_connections} connected",
+    "tooltip-format-disabled": "Bluetooth Disabled",
+    "tooltip-format-connected": "{num_connections} connected\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}: {device_battery_percentage}%",
+    "on-click": "kitty --title '󰂯  Bluetooth TUI' bash -c bluetui",
     "interval": 1,
     "min-length": 4,
-    "max-length": 4
+    "max-length": 9
   },
 
   "custom/update": {
@@ -315,8 +368,8 @@
     "interval": 60,
     "tooltip": true,
     "signal": 20, // I'm not sure what this does
-    "min-length": 4,
-    "max-length": 4
+    "min-length": 5,
+    "max-length": 7
   },
 
   "custom/media": {
@@ -345,30 +398,38 @@
 //   "min-length": 6,
 //   "max-length": 6
 // },
+
+//"custom/pulseaudio": {
+//  "exec": "~/.config/waybar/scripts/pulseaudio_status.sh",
+//  "return-type": "json",
+//  "format": "{}",
+//  "on-click": "sh -c 'pactl set-sink-mute $(pactl get-default-sink) toggle'",
+//  "on-scroll-up": "sh -c 'pactl set-sink-volume $(pactl get-default-sink) +5%'",
+//  "on-scroll-down": "sh -c 'pactl set-sink-volume $(pactl get-default-sink) -5%'"
+//},
+
   "custom/pulseaudio": {
     "exec": "~/.config/waybar/scripts/pulseaudio_status.sh",
     "return-type": "json",
-    "format": "{text}",
-    "on-click": "~/.config/waybar/scripts/volume-control.sh -o m",
-    "on-scroll-up": "~/.config/waybar/scripts/volume-control.sh -o i",
-    "on-scroll-down": "~/.config/waybar/scripts/volume-control.sh -o d",
-    "tooltip": false
+    "format": "{}",
+    "on-click": "~/.config/waybar/scripts/pulseaudio_status.sh toggle-mute",
+    "on-click-right": "pavucontrol",
+    "on-scroll-up": "~/.config/waybar/scripts/pulseaudio_status.sh vol-up",
+    "on-scroll-down": "~/.config/waybar/scripts/pulseaudio_status.sh vol-down"
   },
 
-
-
-
   "custom/dayofyear": {
-    "exec": "~/.config/waybar/scripts/day_of_year.sh",
-    "interval": 1,
-    "format": "{}",
-    "tooltip": false,
-    "on-click": "~/.config/waybar/scripts/show_time.sh"
+      "exec": "~/.config/waybar/scripts/day_of_year.sh",
+      "interval": 1,
+      "format": "{}",
+      "tooltip": false,
+      "on-click": "~/.config/waybar/scripts/show_time.sh"
   },
 
   "custom/xyrisdate": {
     "exec": "~/.config/waybar/scripts/xyris-date.sh",
-    "interval": 6200,
+    "return-type": "json",
+    "interval": 60,
     "format": "{}",
     "tooltip": true
   },

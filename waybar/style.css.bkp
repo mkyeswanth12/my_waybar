@@ -1,0 +1,184 @@
+@import url("file:///home/xyris-brain/.cache/wal/colors-waybar.css");
+
+* {
+    border: none;
+    border-radius: 16px;
+    font-family: "Fira Sans Semibold", "Font Awesome 7 Free", "Font Awesome 7 Brands", "Font Awesome 6 Free", "Font Awesome 6 Brands", FontAwesome, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    font-style: normal;
+    min-height: 0;
+    font-weight: bold;
+    color: @color15;
+}
+
+window#waybar {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 16px;
+    padding-top: 10px;
+    margin-top: 10px;    
+    margin-left: 10px;
+    margin-right: 10px;
+}    
+/* Smaller bar styling for HDMI-A-1 */
+#waybar.output-HDMI-A-1 {
+    font-size: 10px;  /* reduce text size */
+}
+
+#waybar.output-HDMI-A-1 .module {
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+
+
+#workspaces {
+    background: @color0;
+    margin: 6.5px 5px;
+    padding: 8px 5px;
+    border-radius: 16px;
+    border: solid 2px @color3;
+    font-weight: bold;
+    font-style: normal;
+}
+#workspaces button {
+    padding: 0px 5px;
+    margin: 0px 3px;
+    border-radius: 16px;
+    color: @color15;
+    background-color: @color1;
+    transition: all 0.2s ease-in-out;
+}
+#workspaces button.active {
+    color: @color0;
+    background-color: @color5;
+    border-radius: 16px;
+    min-width: 40px;
+    background-size: 400% 400%;
+    transition: all 0.2s ease-in-out;
+}
+#workspaces button:hover {
+    background-color: @color4;
+    color: @color0;
+    border-radius: 16px;
+    min-width: 30px;
+    background-size: 400% 400%;
+    transition: all 0.2s ease-in-out;
+}
+
+#custom-clock {
+    background: @color1;
+    color: @color7;
+    font-size: 13px;
+    margin: 6.5px 30px 5px 0px;
+    padding: 6.5px 8px;
+    border-radius: 16px;
+}
+
+#custom-launcher {
+    font-size: 20px;
+    background: @color2;
+    border-radius: 20px;
+    border: solid 1px @color9;
+    margin: 6.5px 0px 5px 28px;
+    padding: 0px 15px 0px 8px;
+    transition: .3s;
+}
+#custom-launcher:hover {
+    background: @color3;
+    transition: .3s;
+}
+
+#cpu.critical {
+    background-color: #f00;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+#custom-xyrisdate,
+#hyprland-workspaces,
+#hyprland-window,
+#custom-cpu,
+#custom-paddw,
+#memory,
+#custom-gpu,
+#custom-disk,
+#custom-xyrisdate,
+#custom-disk-free,
+#custom-dayofyear,
+#custom-network-speed {
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 23px;
+    border: solid 0.4px @color11;
+    margin: 12px 2px;
+    padding: 2px 6px;
+    color: @color6;
+    font-size: 12px;
+}
+
+
+/* =====================
+   PULSEAUDIO COLOR LOGIC (lighter shades)
+   ===================== */
+
+#custom-pulseaudio.vol-low {
+  color: #99ff99; /* lighter green */
+}
+#custom-pulseaudio.vol-mid {
+  color: #ffcc66; /* lighter orange */
+}
+#custom-pulseaudio.vol-high {
+  color: #ff6666; /* lighter red */
+}
+#custom-pulseaudio.muted {
+  color: #ff0000; /* RED */
+}
+
+#custom-notification,
+#custom-wifi,
+#custom-update,
+#bluetooth,
+#tray,
+#mpd {
+    padding: 0 1px;
+    margin: 14px 1px;
+    border: solid 2px @color3;
+    background-color: @color1;
+    color: @color15;
+}
+
+
+#idle_inhibitor.activated {
+    background-color: transparent;
+    color: #f00;
+}
+
+
+#idle_inhibitor {
+    font-size: 28px;
+    margin: 2px 3px;
+    padding: 3px 2px;
+    color: rgb(42, 210, 240);
+}
+
+#custom-pulseaudio {
+    padding: 0 7px;
+    margin: 12px 2px;
+    border: solid 2px @color3;
+    background-color: #000;
+    font-size: 12px;
+}
+
+
+#custom-power {
+    background: @color0;
+    border-radius: 16px;
+    border: solid 2px @color6;
+    margin: 8px 2px;
+    padding: 0 8px;
+    color: #f00;
+    font-size: 23px;
+}

@@ -1,0 +1,73 @@
+/*****----- Configuration -----*****/
+configuration {
+    fullscreen: false;
+    width: 120px;          /* slim vertical bar */
+    location: 3;           /* top-right corner */
+    x-offset: -30;
+    y-offset: 40;
+}
+
+/*****----- Global Properties -----*****/
+@import                          "shared/colors.rasi"
+@import                          "shared/fonts.rasi"
+
+* {
+    element-padding:             16px;
+    element-radius:              50%;    /* perfect circles */
+    element-font:                "feather 32"; /* slightly smaller icon size */
+    spacing:                     12px;   /* equal space between buttons */
+}
+
+/*****----- Main Window -----*****/
+window {
+    transparency:                "real";
+    fullscreen:                  false;
+    width:                       120px;
+    height:                      40%;   /* shorter block */
+    border-radius:               16px;
+    background-color:            @background;
+    padding:                     16px;
+}
+
+/*****----- Main Box -----*****/
+mainbox {
+    children: [ "listview" ];
+    spacing: 12px;
+    orientation: vertical;
+    halign: 0.5;   /* center horizontally */
+    valign: 0.5;   /* center vertically in window */
+}
+
+/*****----- Listview -----*****/
+listview {
+    columns: 1;
+    lines: 5;
+    spacing: 12px;
+    layout: vertical;
+    fixed-height: true;
+    fixed-columns: true;
+    background-color: transparent;
+}
+
+/*****----- Elements -----*****/
+element {
+    border-radius: 50%;
+    padding: 16px;
+    background-color: @background-alt;
+    text-color: @foreground;
+    cursor: pointer;
+    orientation: vertical;
+}
+
+element selected.normal {
+    background-color: @selected;
+    text-color: @background;
+}
+
+element-text {
+    font: "feather 32";
+    text-color: inherit;
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    background-color: transparent;
+}

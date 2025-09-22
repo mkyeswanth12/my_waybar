@@ -1,0 +1,49 @@
+/* Import GTK-friendly pywal colors */
+@import url("file:///home/xyris-brain/.cache/wal/colors-gtk.css");
+
+/* === Control Center === */
+.control-center {
+  background: @background;
+  color: @foreground;
+  border-radius: 12px;
+  border: 1px solid @color1;
+  padding: 10px;
+}
+
+/* === Notification === */
+.notification {
+  background: @color0;
+  color: @foreground;
+  border: 1px solid @color1;
+  border-radius: 10px;
+  margin: 6px;
+  padding: 8px;
+}
+
+.notification:hover {
+  background: @color2;
+}
+
+.notification:focus {
+  background: @color3;
+}
+
+/* === Close Button === */
+.close-button {
+  background: @color4;
+  color: @foreground;
+  border-radius: 6px;
+}
+.close-button:hover {
+  background: @color5;
+}
+
+/* === Titles & Body === */
+.notification-title {
+  font-weight: bold;
+  color: @foreground;
+}
+
+.notification-body {
+  color: @color8;
+}
